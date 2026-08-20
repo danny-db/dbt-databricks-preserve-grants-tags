@@ -1,0 +1,15 @@
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Databricks Asset Bundles
+.databricks/
+
+# local dev
+.venv/
+profiles.yml
+*.pyc
+__pycache__/
+.DS_Store

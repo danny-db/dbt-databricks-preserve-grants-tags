@@ -1,0 +1,19 @@
+# Only needed for LOCAL dbt runs (dbt run from your laptop).
+# When deployed via the Databricks Asset Bundle / dbt task, Databricks generates
+# this profile automatically from the job's warehouse_id/catalog/schema — you do
+# NOT need this file for the DAB deployment.
+#
+# Copy to ~/.dbt/profiles.yml (or pass --profiles-dir .) and fill in your values.
+# Never commit a real token.
+
+preserve_grants_tags:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: "{{ env_var('DBT_CATALOG', 'main') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'analytics') }}"
+      host: "{{ env_var('DBT_HOST') }}"                 # e.g. your-workspace.cloud.databricks.com
+      http_path: "{{ env_var('DBT_HTTP_PATH') }}"       # e.g. /sql/1.0/warehouses/<warehouse_id>
+      token: "{{ env_var('DBT_TOKEN') }}"               # PAT or OAuth token
+      threads: 4

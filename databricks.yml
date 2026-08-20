@@ -1,0 +1,41 @@
+bundle:
+  name: preserve-grants-tags
+
+# Provide these at deploy time:
+#   databricks bundle deploy -t dev -p <profile> \
+#     --var warehouse_id=<id> --var catalog=<catalog> --var schema=<schema>
+variables:
+  warehouse_id:
+    description: "SQL warehouse ID that dbt runs its SQL against"
+  catalog:
+    description: "Target Unity Catalog catalog"
+  schema:
+    description: "Target schema"
+
+resources:
+  jobs:
+    preserve_grants_tags:
+      name: preserve-uc-grants-tags
+      tasks:
+        - task_key: dbt_run
+          dbt_task:
+            project_directory: ""
+            commands:
+              - "dbt run --full-refresh"
+            catalog: ${var.catalog}
+            schema: ${var.schema}
+            warehouse_id: ${var.warehouse_id}
+            source: WORKSPACE
+          environment_key: dbt
+      environments:
+        - environment_key: dbt
+          spec:
+            client: "3"
+            dependencies:
+              - "dbt-databricks>=1.10,<2.0"
+
+targets:
+  # `dev` uses your CLI profile for host + auth (pass -p <profile>).
+  dev:
+    mode: development
+    default: true

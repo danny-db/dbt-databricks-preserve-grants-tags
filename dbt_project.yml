@@ -1,0 +1,15 @@
+name: preserve_grants_tags
+version: "1.0.0"
+profile: preserve_grants_tags
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+flags:
+  # use_safer_relation_operations (the staging-swap) is a materialization-v2 feature
+  use_materialization_v2: true
+
+models:
+  preserve_grants_tags:
+    +materialized: table
+    +file_format: delta
